@@ -1,0 +1,1653 @@
+{
+  "schema_version": "1.0.0",
+  "subject_id": "data_structures",
+  "subject_name": "Data Structures",
+  "description": "Fundamental concept map for Data Structures covering linear structures, trees, graphs, searching/sorting, complexity, and recursion/call-stack reasoning.",
+  "coverage_notes": [
+    "Coverage is based on existing StudyMate project evidence (config, Phase 3/5/6 artifacts, Stage 2A audit) and core undergraduate data-structures fundamentals.",
+    "This map is a reasoning aid, not a topic whitelist and not a complete syllabus.",
+    "Phase 6 DS engine confirms arrays/lists/stacks/queues/BST/AVL/sorting/BFS/DFS visuals; recursion/call-stack distinction is explicitly added as a Stage 2A corrective concept.",
+    "Unlisted but related concepts may still be valid if they fit the subject scope and relationships."
+  ],
+  "concepts": [
+    {
+      "concept_id": "ds_array",
+      "subject_id": "data_structures",
+      "name": "Array",
+      "definition": "An array is a contiguous collection of elements stored in indexed positions, allowing direct access by index.",
+      "alternative_names": [
+        "arrays",
+        "index-based array"
+      ],
+      "fundamental_principles": [
+        "Elements occupy contiguous positions.",
+        "Index identifies element position.",
+        "Random access is efficient in typical RAM model.",
+        "Insertion/deletion may require shifting elements."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_linked_list",
+          "relation_type": "contrasts_with",
+          "note": "Arrays use contiguous indexed storage; linked lists use nodes and pointers.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_searching",
+          "relation_type": "used_by",
+          "note": "Common searching algorithms operate on arrays.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_sorting_algorithm",
+          "relation_type": "used_by",
+          "note": "Sorting is commonly demonstrated on arrays.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_sorting_algorithm",
+        "ds_searching"
+      ],
+      "internal_components": [
+        "element",
+        "index",
+        "length",
+        "contiguous block"
+      ],
+      "key_relationships": [
+        "index maps to element"
+      ],
+      "processes": [
+        "access",
+        "traversal",
+        "insert",
+        "delete",
+        "update"
+      ],
+      "inputs": [
+        "index",
+        "value"
+      ],
+      "outputs": [
+        "retrieved value",
+        "updated array"
+      ],
+      "examples": [
+        "Accessing A[2] in [10,20,30,40]."
+      ],
+      "common_misconceptions": [
+        "Arrays and linked lists have the same insertion behavior.",
+        "Indexing starts at 1 in every language."
+      ],
+      "teaching_approaches": [
+        "Use row-of-boxes analogy.",
+        "Compare access vs insertion costs."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show contiguous indexed cells.",
+          "entities": [
+            "index",
+            "cell",
+            "value"
+          ],
+          "relationship": "Index addresses value.",
+          "sequence_or_direction": "left-to-right",
+          "accuracy_requirements": [
+            "Indices/values must match."
+          ],
+          "misleading_when": [
+            "Do not show node pointers as primary structure."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show traversal/insertion shifts.",
+          "entities": [
+            "array",
+            "active index"
+          ],
+          "relationship": "Operation moves over indices.",
+          "sequence_or_direction": "step-by-step",
+          "accuracy_requirements": [
+            "Show active index and changed elements."
+          ],
+          "misleading_when": [
+            "Static only for process question."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Arrays and linked lists listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine includes array/sorting visuals.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Dynamic resizing not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_linked_list",
+      "subject_id": "data_structures",
+      "name": "Linked List",
+      "definition": "A linked list is a linear structure of nodes where each node stores data and a reference to the next node.",
+      "alternative_names": [
+        "linked lists",
+        "singly linked list"
+      ],
+      "fundamental_principles": [
+        "Nodes are linked by references.",
+        "Traversal follows next pointers.",
+        "Memory need not be contiguous.",
+        "Insertion/deletion requires pointer updates."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_array",
+          "relation_type": "contrasts_with",
+          "note": "Linked lists use pointer-linked nodes instead of contiguous indices.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_stack",
+          "relation_type": "used_by",
+          "note": "A stack can be implemented using linked nodes.",
+          "evidence_status": "inferred_relationship"
+        },
+        {
+          "target_id": "ds_queue",
+          "relation_type": "used_by",
+          "note": "A queue can be implemented using linked nodes.",
+          "evidence_status": "inferred_relationship"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_stack",
+        "ds_queue"
+      ],
+      "internal_components": [
+        "node",
+        "data",
+        "next pointer",
+        "head",
+        "null"
+      ],
+      "key_relationships": [
+        "node points to next node"
+      ],
+      "processes": [
+        "traversal",
+        "insertion",
+        "deletion",
+        "search"
+      ],
+      "inputs": [
+        "value",
+        "position/reference"
+      ],
+      "outputs": [
+        "updated list",
+        "found node"
+      ],
+      "examples": [
+        "Insert node 15 after node 10."
+      ],
+      "common_misconceptions": [
+        "Linked lists provide O(1) access by index."
+      ],
+      "teaching_approaches": [
+        "Draw node-pointer diagrams.",
+        "Animate pointer rewiring."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show nodes and next pointers.",
+          "entities": [
+            "node",
+            "next pointer",
+            "head",
+            "null"
+          ],
+          "relationship": "Each node references next.",
+          "sequence_or_direction": "head to null",
+          "accuracy_requirements": [
+            "Pointers must point to correct nodes."
+          ],
+          "misleading_when": [
+            "Do not represent as contiguous cells only."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show pointer rewiring during insertion.",
+          "entities": [
+            "new node",
+            "previous node",
+            "next node"
+          ],
+          "relationship": "Pointers updated in order.",
+          "sequence_or_direction": "step-by-step",
+          "accuracy_requirements": [
+            "Show before/after links."
+          ],
+          "misleading_when": [
+            "Static only for insertion question."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Arrays and linked lists listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine has linked list visual.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Doubly/circular lists not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_stack",
+      "subject_id": "data_structures",
+      "name": "Stack (Data Structure)",
+      "definition": "A stack is a linear data structure that follows Last-In, First-Out (LIFO) order, where push and pop occur at the top.",
+      "alternative_names": [
+        "stack",
+        "LIFO stack",
+        "stack data structure"
+      ],
+      "fundamental_principles": [
+        "LIFO governs access.",
+        "Push adds to top.",
+        "Pop removes from top.",
+        "Top is the active end."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_queue",
+          "relation_type": "contrasts_with",
+          "note": "Stack is LIFO while queue is FIFO.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_call_stack",
+          "relation_type": "related_to",
+          "note": "Call stack uses LIFO behavior but stores function call frames and runtime context, not generic user data values.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "related_to",
+          "note": "Recursion may use a call stack, but a generic stack push/pop visual does not fully explain recursion.",
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_call_stack"
+      ],
+      "internal_components": [
+        "elements",
+        "top",
+        "push",
+        "pop"
+      ],
+      "key_relationships": [
+        "last pushed is first popped"
+      ],
+      "processes": [
+        "push",
+        "pop",
+        "peek"
+      ],
+      "inputs": [
+        "value to push"
+      ],
+      "outputs": [
+        "popped value",
+        "updated stack"
+      ],
+      "examples": [
+        "Push A,B,C; pop returns C."
+      ],
+      "common_misconceptions": [
+        "Any mention of stack means generic push/pop stack explains recursion.",
+        "Call stack and stack data structure are identical."
+      ],
+      "teaching_approaches": [
+        "Use physical stack analogy.",
+        "Contrast with call-stack frames."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show LIFO stack and top pointer.",
+          "entities": [
+            "top",
+            "elements"
+          ],
+          "relationship": "Top is insertion/removal point.",
+          "sequence_or_direction": "vertical LIFO",
+          "accuracy_requirements": [
+            "Top labeled; order preserved."
+          ],
+          "misleading_when": [
+            "Misleading as a generic stack push/pop visualization for recursion call trees, base cases, or return unwinding.",
+            "Used as anonymous boxes when explaining call-stack frames."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show push/pop sequence.",
+          "entities": [
+            "operation",
+            "value",
+            "stack state"
+          ],
+          "relationship": "Operation updates stack.",
+          "sequence_or_direction": "operation order",
+          "accuracy_requirements": [
+            "Show resulting stack after each op."
+          ],
+          "misleading_when": [
+            "Not sufficient for recursion semantics."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Stacks and queues listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine has stack/queue visual family.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit found recursion+call stack wrongly mapped to generic stack LIFO.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Array/linked implementation tradeoffs not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_queue",
+      "subject_id": "data_structures",
+      "name": "Queue",
+      "definition": "A queue is a linear data structure that follows First-In, First-Out (FIFO) order, where enqueue happens at rear and dequeue at front.",
+      "alternative_names": [
+        "queue",
+        "FIFO queue"
+      ],
+      "fundamental_principles": [
+        "FIFO governs access.",
+        "Enqueue at rear.",
+        "Dequeue from front."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_stack",
+          "relation_type": "contrasts_with",
+          "note": "Queue is FIFO; stack is LIFO.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_graph",
+          "relation_type": "used_by",
+          "note": "BFS uses a queue frontier.",
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_graph"
+      ],
+      "internal_components": [
+        "front",
+        "rear",
+        "elements",
+        "enqueue",
+        "dequeue"
+      ],
+      "key_relationships": [
+        "first enqueued is first dequeued"
+      ],
+      "processes": [
+        "enqueue",
+        "dequeue",
+        "peek"
+      ],
+      "inputs": [
+        "value"
+      ],
+      "outputs": [
+        "dequeued value",
+        "updated queue"
+      ],
+      "examples": [
+        "Enqueue 1,2,3; dequeue returns 1."
+      ],
+      "common_misconceptions": [
+        "Queue and stack behave the same."
+      ],
+      "teaching_approaches": [
+        "Use line-at-counter analogy.",
+        "Contrast with stack."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show front/rear and FIFO order.",
+          "entities": [
+            "front",
+            "rear",
+            "elements"
+          ],
+          "relationship": "Elements exit front and enter rear.",
+          "sequence_or_direction": "left-to-right",
+          "accuracy_requirements": [
+            "Front/rear labeled."
+          ],
+          "misleading_when": [
+            "Do not show LIFO removal."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Stacks and queues listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine has queue/BFS visuals.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Priority/circular queues not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_recursion",
+      "subject_id": "data_structures",
+      "name": "Recursion",
+      "definition": "Recursion is a problem-solving technique where a function/procedure solves a problem by calling itself on smaller instances until a base case stops further calls.",
+      "alternative_names": [
+        "recursive algorithm",
+        "recursive function",
+        "recursion in algorithms"
+      ],
+      "fundamental_principles": [
+        "Base case stops recursion.",
+        "Recursive case reduces problem toward base case.",
+        "Each call has its own execution context.",
+        "Results return/unwind to callers."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [
+        "ds_factorial_recursion"
+      ],
+      "related_concepts": [
+        {
+          "target_id": "ds_call_stack",
+          "relation_type": "uses",
+          "note": "Recursive calls are managed by call stack frames.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_stack",
+          "relation_type": "related_to",
+          "note": "Call stack is LIFO-like but recursion requires call frames, base case, and unwinding, not a generic stack demo.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_tree",
+          "relation_type": "applies_to",
+          "note": "Tree traversals and operations are commonly recursive.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_recursion",
+          "relation_type": "cross_subject_equivalent",
+          "note": "Shares core fundamentals with PFAI recursion; PFAI emphasizes Python runtime expression.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "ds_algorithmic_complexity"
+      ],
+      "dependents": [
+        "ds_factorial_recursion"
+      ],
+      "internal_components": [
+        "base case",
+        "recursive case",
+        "call",
+        "reduced input",
+        "return value"
+      ],
+      "key_relationships": [
+        "recursive case depends on smaller subproblem",
+        "base case terminates call chain",
+        "return values propagate back to callers",
+        "recursive algorithms use call structure and data-state decomposition"
+      ],
+      "processes": [
+        "check base case",
+        "make recursive call",
+        "pause caller",
+        "return and unwind"
+      ],
+      "inputs": [
+        "initial problem instance"
+      ],
+      "outputs": [
+        "final result"
+      ],
+      "examples": [
+        "factorial(n)=n*factorial(n-1), factorial(0)=1."
+      ],
+      "common_misconceptions": [
+        "Recursion is the same as a generic stack data structure.",
+        "A push/pop stack diagram alone explains recursion.",
+        "Base case is optional."
+      ],
+      "teaching_approaches": [
+        "Identify base/recursive cases.",
+        "Trace small input.",
+        "Show call tree and call-stack frames together."
+      ],
+      "visual_relationships": [
+        {
+          "family": "call_tree",
+          "purpose": "Show recursive decomposition into smaller calls.",
+          "entities": [
+            "caller",
+            "callee",
+            "base case",
+            "return value"
+          ],
+          "relationship": "Parent call depends on child call result.",
+          "sequence_or_direction": "calls down, returns up",
+          "accuracy_requirements": [
+            "Show argument change and base case.",
+            "Show return values."
+          ],
+          "misleading_when": [
+            "Generic stack-only visual without call relationships/base case."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "call_stack_frames",
+          "purpose": "Show active frames during calls/returns.",
+          "entities": [
+            "frame",
+            "function name",
+            "argument",
+            "return point"
+          ],
+          "relationship": "Frame pushed on call and popped on return.",
+          "sequence_or_direction": "LIFO by call/return",
+          "accuracy_requirements": [
+            "Label frames with call identity and state."
+          ],
+          "misleading_when": [
+            "Anonymous value boxes with no call context."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show execution order including unwinding.",
+          "entities": [
+            "current call",
+            "base-case test",
+            "return"
+          ],
+          "relationship": "Call/return sequence over time.",
+          "sequence_or_direction": "chronological",
+          "accuracy_requirements": [
+            "Include base case and return phase."
+          ],
+          "misleading_when": [
+            "Omitting unwinding phase."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit exposed recursion-to-stack misrouting and missing DS recursion visual.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine currently lacks recursion family but has stack family (source of confusion).",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI has factorial recursion trace.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Mutual recursion and tail recursion not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_call_stack",
+      "subject_id": "data_structures",
+      "name": "Call Stack",
+      "definition": "The call stack is a runtime stack of active function call frames used to track execution context and return points.",
+      "alternative_names": [
+        "function call stack",
+        "runtime stack",
+        "execution stack"
+      ],
+      "fundamental_principles": [
+        "Each call creates a frame.",
+        "Frames are managed LIFO.",
+        "Return pops current frame and resumes caller."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_stack",
+          "relation_type": "uses",
+          "note": "Uses stack/LIFO management behavior.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "used_by",
+          "note": "Recursion depends on call stack frames.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_call_stack",
+          "relation_type": "cross_subject_equivalent",
+          "note": "Same runtime concept in programming context.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "ds_stack"
+      ],
+      "dependents": [
+        "ds_recursion"
+      ],
+      "internal_components": [
+        "frame",
+        "function identity",
+        "parameters",
+        "local state",
+        "return address"
+      ],
+      "key_relationships": [
+        "most recent call returns first"
+      ],
+      "processes": [
+        "push frame",
+        "execute call",
+        "pop frame",
+        "resume caller"
+      ],
+      "inputs": [
+        "function call and arguments"
+      ],
+      "outputs": [
+        "return value/control transfer"
+      ],
+      "examples": [
+        "factorial(3) pushes frames n=3,2,1 then pops 1,2,3."
+      ],
+      "common_misconceptions": [
+        "Call stack is the same as a generic stack values demo.",
+        "Call stack alone explains recursive problem decomposition."
+      ],
+      "teaching_approaches": [
+        "Label frame contents.",
+        "Animate push/pop with call/return events."
+      ],
+      "visual_relationships": [
+        {
+          "family": "call_stack_frames",
+          "purpose": "Show active frames and LIFO behavior.",
+          "entities": [
+            "frame",
+            "argument",
+            "return point"
+          ],
+          "relationship": "Calls push frames; returns pop frames.",
+          "sequence_or_direction": "top is newest frame",
+          "accuracy_requirements": [
+            "Frames labeled with call and state.",
+            "Order matches calls/returns."
+          ],
+          "misleading_when": [
+            "Anonymous values with no function-call context."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit requires explicit call stack vs generic stack distinction.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI recursion trace displays call stack.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Runtime memory layout details out of scope."
+      ]
+    },
+    {
+      "concept_id": "ds_factorial_recursion",
+      "subject_id": "data_structures",
+      "name": "Factorial (Recursive)",
+      "definition": "Recursive factorial computes n! using a base case (0! or 1! = 1) and recursive case n! = n * (n-1)!.",
+      "alternative_names": [
+        "factorial recursion",
+        "recursive factorial"
+      ],
+      "fundamental_principles": [
+        "Base case terminates.",
+        "Recursive case reduces n.",
+        "Return values multiply during unwinding."
+      ],
+      "parent_concept": "ds_recursion",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "part_of",
+          "note": "Factorial is a canonical recursion example.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_call_stack",
+          "relation_type": "uses",
+          "note": "Factorial calls create and unwind stack frames.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_recursion",
+          "relation_type": "related_to",
+          "note": "PFAI uses factorial as Python recursion example.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "ds_recursion"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "n",
+        "base case",
+        "recursive call",
+        "multiplication",
+        "return value"
+      ],
+      "key_relationships": [
+        "factorial(n) depends on factorial(n-1)"
+      ],
+      "processes": [
+        "check base case",
+        "call factorial(n-1)",
+        "return 1",
+        "multiply on unwind"
+      ],
+      "inputs": [
+        "non-negative integer n"
+      ],
+      "outputs": [
+        "n!"
+      ],
+      "examples": [
+        "factorial(3)=3*factorial(2)=3*2*factorial(1)=6; factorial(1)=1."
+      ],
+      "common_misconceptions": [
+        "Result appears without unwinding returns.",
+        "Base case is unnecessary."
+      ],
+      "teaching_approaches": [
+        "Trace factorial(3).",
+        "Show call tree and stack frames with return values."
+      ],
+      "visual_relationships": [
+        {
+          "family": "call_tree",
+          "purpose": "Show factorial call decomposition and returns.",
+          "entities": [
+            "factorial(3)",
+            "factorial(2)",
+            "factorial(1)",
+            "return values"
+          ],
+          "relationship": "Each call waits for smaller call.",
+          "sequence_or_direction": "down calls, up returns",
+          "accuracy_requirements": [
+            "Values: factorial(1)=1, factorial(2)=2, factorial(3)=6.",
+            "Base case visible."
+          ],
+          "misleading_when": [
+            "Wrong arithmetic or missing return path."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "call_stack_frames",
+          "purpose": "Show frames for n=3,2,1.",
+          "entities": [
+            "frame n=3",
+            "frame n=2",
+            "frame n=1"
+          ],
+          "relationship": "Push then pop frames.",
+          "sequence_or_direction": "LIFO",
+          "accuracy_requirements": [
+            "Frame arguments labeled."
+          ],
+          "misleading_when": [
+            "Anonymous frames."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show call and unwind steps.",
+          "entities": [
+            "call",
+            "base case test",
+            "return multiplication"
+          ],
+          "relationship": "Execution pauses on call and resumes on return.",
+          "sequence_or_direction": "chronological",
+          "accuracy_requirements": [
+            "Include unwinding multiplications."
+          ],
+          "misleading_when": [
+            "Missing unwind steps."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit requested factorial recursion mapping with accurate visuals.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI factorial trace confirms expected values.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Iterative factorial not mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_tree",
+      "subject_id": "data_structures",
+      "name": "Tree",
+      "definition": "A tree is a hierarchical node-edge structure with parent-child relationships and no cycles (in common rooted-tree form).",
+      "alternative_names": [
+        "tree structure",
+        "rooted tree"
+      ],
+      "fundamental_principles": [
+        "Hierarchical parent-child structure.",
+        "No cycles in a tree.",
+        "Subtrees are trees."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [
+        "ds_binary_search_tree"
+      ],
+      "related_concepts": [
+        {
+          "target_id": "ds_binary_search_tree",
+          "relation_type": "has_part",
+          "note": "BST is a specialized tree.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_graph",
+          "relation_type": "contrasts_with",
+          "note": "Trees are restricted graphs; graphs may contain cycles.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "used_by",
+          "note": "Tree operations are often recursive.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_binary_search_tree"
+      ],
+      "internal_components": [
+        "root",
+        "node",
+        "edge",
+        "parent",
+        "child",
+        "leaf",
+        "subtree"
+      ],
+      "key_relationships": [
+        "parent-child hierarchy"
+      ],
+      "processes": [
+        "traversal",
+        "insert",
+        "search"
+      ],
+      "inputs": [
+        "node/key"
+      ],
+      "outputs": [
+        "visited order",
+        "updated structure"
+      ],
+      "examples": [
+        "File system hierarchy."
+      ],
+      "common_misconceptions": [
+        "Every graph is a tree."
+      ],
+      "teaching_approaches": [
+        "Label root/children/leaves.",
+        "Use traversal examples."
+      ],
+      "visual_relationships": [
+        {
+          "family": "hierarchy_tree",
+          "purpose": "Show parent-child hierarchy.",
+          "entities": [
+            "root",
+            "child",
+            "edge"
+          ],
+          "relationship": "Hierarchy/connectivity.",
+          "sequence_or_direction": "top-down",
+          "accuracy_requirements": [
+            "No cycles; labels clear."
+          ],
+          "misleading_when": [
+            "Using for linear LIFO/FIFO semantics."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Trees and graphs listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine supports BST/AVL/tree visuals.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Many balanced/specialized trees not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_binary_search_tree",
+      "subject_id": "data_structures",
+      "name": "Binary Search Tree",
+      "definition": "A binary search tree is a binary tree with an ordering invariant: left subtree keys are less than the node and right subtree keys are greater (by convention).",
+      "alternative_names": [
+        "BST",
+        "binary search tree"
+      ],
+      "fundamental_principles": [
+        "Ordering invariant guides search/insert.",
+        "Inorder traversal gives sorted keys.",
+        "Structure depends on insertion order."
+      ],
+      "parent_concept": "ds_tree",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_tree",
+          "relation_type": "part_of",
+          "note": "BST is a tree specialization.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_searching",
+          "relation_type": "related_to",
+          "note": "BST supports ordered search.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "ds_tree"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "key",
+        "left child",
+        "right child",
+        "subtree"
+      ],
+      "key_relationships": [
+        "left < node < right ordering invariant"
+      ],
+      "processes": [
+        "search",
+        "insertion",
+        "deletion",
+        "inorder traversal"
+      ],
+      "inputs": [
+        "key"
+      ],
+      "outputs": [
+        "found node",
+        "updated BST"
+      ],
+      "examples": [
+        "Insert 8,3,10,1,6 into BST."
+      ],
+      "common_misconceptions": [
+        "Any binary tree is a BST.",
+        "BST is always balanced."
+      ],
+      "teaching_approaches": [
+        "Trace comparisons at each node.",
+        "Show inorder sorted result."
+      ],
+      "visual_relationships": [
+        {
+          "family": "hierarchy_tree",
+          "purpose": "Show BST ordering and structure.",
+          "entities": [
+            "node",
+            "left subtree",
+            "right subtree"
+          ],
+          "relationship": "Ordering invariant.",
+          "sequence_or_direction": "top-down",
+          "accuracy_requirements": [
+            "Ordering invariant preserved."
+          ],
+          "misleading_when": [
+            "No left/right ordering meaning."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show insertion/search comparison path.",
+          "entities": [
+            "current node",
+            "key",
+            "comparison"
+          ],
+          "relationship": "Comparison chooses path.",
+          "sequence_or_direction": "step-by-step",
+          "accuracy_requirements": [
+            "Path follows comparisons."
+          ],
+          "misleading_when": [
+            "Only final tree without path."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Trees and graphs listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine supports BST operations.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Deletion/balancing variants not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_graph",
+      "subject_id": "data_structures",
+      "name": "Graph",
+      "definition": "A graph is a structure of vertices and edges representing pairwise relationships; it may be directed or undirected and may contain cycles.",
+      "alternative_names": [
+        "graphs",
+        "network graph"
+      ],
+      "fundamental_principles": [
+        "Vertices represent entities.",
+        "Edges represent relationships.",
+        "Traversal explores reachable vertices."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_tree",
+          "relation_type": "contrasts_with",
+          "note": "Trees are restricted acyclic connected graphs.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_queue",
+          "relation_type": "uses",
+          "note": "BFS uses queue.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_stack",
+          "relation_type": "uses",
+          "note": "DFS can use stack/recursion.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [],
+      "internal_components": [
+        "vertex",
+        "edge",
+        "adjacency",
+        "path"
+      ],
+      "key_relationships": [
+        "edge connects vertices"
+      ],
+      "processes": [
+        "BFS",
+        "DFS",
+        "path search"
+      ],
+      "inputs": [
+        "graph",
+        "start vertex"
+      ],
+      "outputs": [
+        "visit order",
+        "reachable set",
+        "path"
+      ],
+      "examples": [
+        "BFS from node A."
+      ],
+      "common_misconceptions": [
+        "Graphs and trees are identical."
+      ],
+      "teaching_approaches": [
+        "Trace frontier and visited sets.",
+        "Compare BFS and DFS."
+      ],
+      "visual_relationships": [
+        {
+          "family": "relationship_graph",
+          "purpose": "Show vertices and edges.",
+          "entities": [
+            "vertex",
+            "edge"
+          ],
+          "relationship": "Connectivity.",
+          "sequence_or_direction": "edge direction optional",
+          "accuracy_requirements": [
+            "Edges accurate; visited/frontier distinct."
+          ],
+          "misleading_when": [
+            "Implies hierarchy when not a tree."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show BFS/DFS progression.",
+          "entities": [
+            "current node",
+            "frontier",
+            "visited"
+          ],
+          "relationship": "Traversal order over time.",
+          "sequence_or_direction": "step-by-step",
+          "accuracy_requirements": [
+            "Queue for BFS, stack/recursion for DFS."
+          ],
+          "misleading_when": [
+            "Wrong frontier structure."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Trees and graphs listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine supports BFS/DFS.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Weighted graphs/shortest paths not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_searching",
+      "subject_id": "data_structures",
+      "name": "Searching",
+      "definition": "Searching is the process of finding a target value in a data structure or determining that it is absent.",
+      "alternative_names": [
+        "search algorithm",
+        "searching algorithm"
+      ],
+      "fundamental_principles": [
+        "Target is compared against candidates.",
+        "Data organization affects strategy."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_array",
+          "relation_type": "uses",
+          "note": "Linear/binary search often use arrays.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_binary_search_tree",
+          "relation_type": "uses",
+          "note": "BST supports ordered search.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_algorithmic_complexity",
+          "relation_type": "uses",
+          "note": "Search methods are compared by complexity.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [],
+      "internal_components": [
+        "target",
+        "candidate",
+        "comparison",
+        "result"
+      ],
+      "key_relationships": [
+        "target compared to candidate"
+      ],
+      "processes": [
+        "linear scan",
+        "binary narrowing",
+        "tree lookup"
+      ],
+      "inputs": [
+        "target",
+        "collection"
+      ],
+      "outputs": [
+        "found location/value",
+        "not found"
+      ],
+      "examples": [
+        "Linear search for 7 in [2,7,1]."
+      ],
+      "common_misconceptions": [
+        "Binary search works on unsorted data."
+      ],
+      "teaching_approaches": [
+        "Show candidate checks step by step."
+      ],
+      "visual_relationships": [
+        {
+          "family": "step_trace",
+          "purpose": "Show active candidate/search space.",
+          "entities": [
+            "target",
+            "current candidate",
+            "search space"
+          ],
+          "relationship": "Comparisons narrow or scan space.",
+          "sequence_or_direction": "step-by-step",
+          "accuracy_requirements": [
+            "Mark checked elements."
+          ],
+          "misleading_when": [
+            "No active candidate shown."
+          ],
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Sorting, searching, and complexity listed.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "supported_by_multiple_sources",
+      "coverage_limitations": [
+        "Binary search details can be expanded."
+      ]
+    },
+    {
+      "concept_id": "ds_sorting_algorithm",
+      "subject_id": "data_structures",
+      "name": "Sorting Algorithm",
+      "definition": "A sorting algorithm rearranges elements into a defined order based on comparisons or keys.",
+      "alternative_names": [
+        "sorting",
+        "sort algorithm"
+      ],
+      "fundamental_principles": [
+        "Order criterion must be defined.",
+        "Elements move/compare until sorted.",
+        "Efficiency varies."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_array",
+          "relation_type": "uses",
+          "note": "Sorting commonly operates on arrays.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_algorithmic_complexity",
+          "relation_type": "uses",
+          "note": "Sorting algorithms compared by complexity.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "ds_array"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "elements",
+        "comparison",
+        "swap/move",
+        "sorted result"
+      ],
+      "key_relationships": [
+        "positions change until order satisfied"
+      ],
+      "processes": [
+        "compare",
+        "swap",
+        "repeat"
+      ],
+      "inputs": [
+        "unsorted sequence"
+      ],
+      "outputs": [
+        "sorted sequence"
+      ],
+      "examples": [
+        "Bubble sort on [5,1,4]."
+      ],
+      "common_misconceptions": [
+        "All sorting algorithms perform the same."
+      ],
+      "teaching_approaches": [
+        "Trace small example with active indices."
+      ],
+      "visual_relationships": [
+        {
+          "family": "step_trace",
+          "purpose": "Show comparisons/swaps over time.",
+          "entities": [
+            "elements",
+            "active indices"
+          ],
+          "relationship": "Order changes by steps.",
+          "sequence_or_direction": "pass-by-pass",
+          "accuracy_requirements": [
+            "Final state sorted; changes accurate."
+          ],
+          "misleading_when": [
+            "No intermediate states."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Sorting, searching, and complexity listed.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/data_structures.py",
+          "kind": "existing_engine",
+          "note": "DS engine supports sorting visuals.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Merge/quick/heap sort not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "ds_algorithmic_complexity",
+      "subject_id": "data_structures",
+      "name": "Algorithmic Complexity",
+      "definition": "Algorithmic complexity describes how time or space resource use grows with input size.",
+      "alternative_names": [
+        "complexity",
+        "time complexity",
+        "space complexity",
+        "Big-O"
+      ],
+      "fundamental_principles": [
+        "Growth depends on input size.",
+        "Time and space are different resources.",
+        "Cases may vary (best/average/worst)."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "ds_searching",
+          "relation_type": "applies_to",
+          "note": "Searching algorithms are compared by complexity.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_sorting_algorithm",
+          "relation_type": "applies_to",
+          "note": "Sorting algorithms are compared by complexity.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "applies_to",
+          "note": "Recursive algorithms can have call-stack space and time cost.",
+          "evidence_status": "inferred_relationship"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "ds_recursion"
+      ],
+      "internal_components": [
+        "input size n",
+        "operations",
+        "time",
+        "space"
+      ],
+      "key_relationships": [
+        "resource use grows with input size"
+      ],
+      "processes": [
+        "count operations",
+        "compare growth rates"
+      ],
+      "inputs": [
+        "algorithm",
+        "input size"
+      ],
+      "outputs": [
+        "complexity estimate"
+      ],
+      "examples": [
+        "Linear search O(n), index access O(1) typical."
+      ],
+      "common_misconceptions": [
+        "O(1) means no time."
+      ],
+      "teaching_approaches": [
+        "Use growth tables/charts.",
+        "Relate to DS operations."
+      ],
+      "visual_relationships": [
+        {
+          "family": "chart_plot",
+          "purpose": "Show growth-rate comparison.",
+          "entities": [
+            "input size",
+            "operations"
+          ],
+          "relationship": "Cost vs size.",
+          "sequence_or_direction": "x=size y=cost",
+          "accuracy_requirements": [
+            "Axes labeled; illustrative assumptions stated."
+          ],
+          "misleading_when": [
+            "Claiming measured runtime without data."
+          ],
+          "evidence_status": "proposed_additional_coverage"
+        },
+        {
+          "family": "table",
+          "purpose": "Compare case complexities.",
+          "entities": [
+            "algorithm",
+            "case",
+            "complexity"
+          ],
+          "relationship": "Case to bound.",
+          "sequence_or_direction": "tabular",
+          "accuracy_requirements": [
+            "Notation/cases correct."
+          ],
+          "misleading_when": [
+            "Missing case context."
+          ],
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Sorting, searching, and complexity listed.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "supported_by_multiple_sources",
+      "coverage_limitations": [
+        "Formal proofs not fully mapped."
+      ]
+    }
+  ]
+}

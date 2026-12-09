@@ -1,0 +1,1405 @@
+{
+  "schema_version": "1.0.0",
+  "subject_id": "programming_for_ai",
+  "subject_name": "Programming for AI",
+  "description": "Fundamental concept map for Programming for AI covering Python programming foundations, data handling, control flow, functions, recursion, and data libraries used in AI workflows.",
+  "coverage_notes": [
+    "Coverage is based on existing StudyMate project evidence (config, Phase 3/5/6 artifacts, Stage 2A audit) and core undergraduate Python/AI-programming fundamentals.",
+    "This map is a reasoning aid, not a topic whitelist and not a complete syllabus.",
+    "Phase 6 PFAI engine confirms variables/conditionals/loops/functions/recursion/list-dict/dataframe/class/linear-search traces; list-comprehension distinction is explicitly added as a Stage 2A corrective concept.",
+    "Unlisted but related concepts may still be valid if they fit the subject scope and relationships."
+  ],
+  "concepts": [
+    {
+      "concept_id": "pfai_variable",
+      "subject_id": "programming_for_ai",
+      "name": "Variable",
+      "definition": "A variable is a named reference to a value in a program, allowing data to be stored, read, and updated during execution.",
+      "alternative_names": [
+        "variables",
+        "name binding",
+        "program variable"
+      ],
+      "fundamental_principles": [
+        "A name refers to a value/object.",
+        "Assignment binds or rebinds a name.",
+        "Variable state can change over execution.",
+        "Scope determines where a name is visible."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_data_type",
+          "relation_type": "uses",
+          "note": "A variable refers to a value that has a data type.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_function",
+          "relation_type": "related_to",
+          "note": "Functions use local and passed variable values.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "pfai_control_flow",
+        "pfai_function"
+      ],
+      "internal_components": [
+        "name",
+        "value/object",
+        "assignment",
+        "scope/context"
+      ],
+      "key_relationships": [
+        "name binds to value",
+        "assignment updates binding"
+      ],
+      "processes": [
+        "assignment",
+        "read/access",
+        "update/rebind"
+      ],
+      "inputs": [
+        "value",
+        "identifier name"
+      ],
+      "outputs": [
+        "stored/referenced value"
+      ],
+      "examples": [
+        "x = 5 assigns value 5 to name x."
+      ],
+      "common_misconceptions": [
+        "A variable is always a fixed memory box with unchanged type in Python.",
+        "Assignment is the same as mathematical equality."
+      ],
+      "teaching_approaches": [
+        "Trace variable values line by line.",
+        "Show reassignment and type changes in Python."
+      ],
+      "visual_relationships": [
+        {
+          "family": "step_trace",
+          "purpose": "Show variable state changes across execution steps.",
+          "entities": [
+            "variable name",
+            "value",
+            "current line"
+          ],
+          "relationship": "Execution step updates or reads variable binding.",
+          "sequence_or_direction": "chronological by program step",
+          "accuracy_requirements": [
+            "Show value after each executed line.",
+            "Do not show unexecuted assignments as completed."
+          ],
+          "misleading_when": [
+            "Static diagram with no state change for multi-step code."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Python fundamentals is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI engine traces variable state.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Memory-model internals and aliasing are only partially covered."
+      ]
+    },
+    {
+      "concept_id": "pfai_data_type",
+      "subject_id": "programming_for_ai",
+      "name": "Data Type",
+      "definition": "A data type defines the kind of value a program works with and the operations that are valid for that value.",
+      "alternative_names": [
+        "type",
+        "data types",
+        "value type"
+      ],
+      "fundamental_principles": [
+        "Values belong to types.",
+        "Types constrain valid operations.",
+        "Types influence representation and behavior."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_variable",
+          "relation_type": "related_to",
+          "note": "Variables hold typed values.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_list",
+          "relation_type": "related_to",
+          "note": "List is a built-in collection data type in Python.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [],
+      "dependents": [
+        "pfai_list",
+        "pfai_dataframe"
+      ],
+      "internal_components": [
+        "value domain",
+        "operations",
+        "representation"
+      ],
+      "key_relationships": [
+        "type determines allowed operations"
+      ],
+      "processes": [
+        "type checking/evaluation",
+        "conversion/casting"
+      ],
+      "inputs": [
+        "value"
+      ],
+      "outputs": [
+        "typed value",
+        "operation result or type error"
+      ],
+      "examples": [
+        "int supports arithmetic; str supports concatenation."
+      ],
+      "common_misconceptions": [
+        "Python has no types because variables can be rebound."
+      ],
+      "teaching_approaches": [
+        "Show operation examples per type.",
+        "Demonstrate type errors."
+      ],
+      "visual_relationships": [
+        {
+          "family": "table",
+          "purpose": "Compare types, example values, and valid operations.",
+          "entities": [
+            "type",
+            "example value",
+            "operation"
+          ],
+          "relationship": "Type maps to allowed operations.",
+          "sequence_or_direction": "tabular comparison",
+          "accuracy_requirements": [
+            "Examples must match type.",
+            "Do not claim invalid operations are valid."
+          ],
+          "misleading_when": [
+            "Overly abstract without examples."
+          ],
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Python fundamentals is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "supported_by_multiple_sources",
+      "coverage_limitations": [
+        "Static typing/mypy and advanced type hints are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_control_flow",
+      "subject_id": "programming_for_ai",
+      "name": "Control Flow",
+      "definition": "Control flow is the order in which program statements execute, including sequential execution, branching, and looping.",
+      "alternative_names": [
+        "control structures",
+        "program flow"
+      ],
+      "fundamental_principles": [
+        "Programs execute statements in an order.",
+        "Conditions can select branches.",
+        "Loops can repeat execution.",
+        "State changes influence later decisions."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [
+        "pfai_conditional",
+        "pfai_loop"
+      ],
+      "related_concepts": [
+        {
+          "target_id": "pfai_variable",
+          "relation_type": "uses",
+          "note": "Conditions and loops read/update variables.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_variable"
+      ],
+      "dependents": [
+        "pfai_function",
+        "pfai_list_comprehension"
+      ],
+      "internal_components": [
+        "sequence",
+        "condition",
+        "branch",
+        "loop"
+      ],
+      "key_relationships": [
+        "condition outcome selects next path",
+        "loop condition/repetition controls revisit"
+      ],
+      "processes": [
+        "sequential execution",
+        "branch selection",
+        "iteration"
+      ],
+      "inputs": [
+        "current state",
+        "condition values"
+      ],
+      "outputs": [
+        "next executed statement/path"
+      ],
+      "examples": [
+        "An if/else chooses a path; a for loop repeats over range(3)."
+      ],
+      "common_misconceptions": [
+        "All lines in a program always execute once in order."
+      ],
+      "teaching_approaches": [
+        "Use flowcharts and step traces.",
+        "Trace one branch at a time."
+      ],
+      "visual_relationships": [
+        {
+          "family": "flowchart_process",
+          "purpose": "Show branch and loop paths.",
+          "entities": [
+            "condition",
+            "true branch",
+            "false branch",
+            "loop body"
+          ],
+          "relationship": "Condition determines execution path.",
+          "sequence_or_direction": "top-down with branch arrows",
+          "accuracy_requirements": [
+            "Only taken path marked active for a given state.",
+            "Loop back-edge shown when repeating."
+          ],
+          "misleading_when": [
+            "Showing both branches as simultaneously executed."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Python fundamentals includes control flow concepts.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI engine supports conditionals and loops.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Exception control flow is not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_conditional",
+      "subject_id": "programming_for_ai",
+      "name": "Conditional Statement",
+      "definition": "A conditional statement executes different code paths based on whether a condition evaluates to true or false.",
+      "alternative_names": [
+        "if statement",
+        "if/else",
+        "conditional"
+      ],
+      "fundamental_principles": [
+        "Condition evaluates to boolean outcome.",
+        "Only matching branch executes for a given evaluation.",
+        "State may differ after branches."
+      ],
+      "parent_concept": "pfai_control_flow",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_control_flow",
+          "relation_type": "part_of",
+          "note": "Conditionals are a control-flow mechanism.",
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "prerequisites": [
+        "pfai_variable"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "condition",
+        "if branch",
+        "else/elif branch",
+        "boolean result"
+      ],
+      "key_relationships": [
+        "boolean result selects branch"
+      ],
+      "processes": [
+        "evaluate condition",
+        "execute selected branch",
+        "skip non-selected branch"
+      ],
+      "inputs": [
+        "condition expression",
+        "current state"
+      ],
+      "outputs": [
+        "branch side effects/state"
+      ],
+      "examples": [
+        "If score >= 50 assign pass else fail."
+      ],
+      "common_misconceptions": [
+        "Both if and else blocks execute."
+      ],
+      "teaching_approaches": [
+        "Trace with true and false cases.",
+        "Highlight skipped branch."
+      ],
+      "visual_relationships": [
+        {
+          "family": "flowchart_process",
+          "purpose": "Show decision and selected branch.",
+          "entities": [
+            "condition",
+            "true path",
+            "false path"
+          ],
+          "relationship": "Condition routes execution.",
+          "sequence_or_direction": "decision to branch",
+          "accuracy_requirements": [
+            "Mark evaluated condition and taken path."
+          ],
+          "misleading_when": [
+            "Not indicating which path was taken for an example."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI has conditional trace.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Nested/match-case conditionals not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_loop",
+      "subject_id": "programming_for_ai",
+      "name": "Loop",
+      "definition": "A loop repeatedly executes a block of code while a condition holds or over items in an iterable.",
+      "alternative_names": [
+        "for loop",
+        "while loop",
+        "iteration"
+      ],
+      "fundamental_principles": [
+        "A loop repeats work.",
+        "Each iteration updates or consumes state.",
+        "Termination condition/iterable exhaustion stops repetition."
+      ],
+      "parent_concept": "pfai_control_flow",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_control_flow",
+          "relation_type": "part_of",
+          "note": "Loops are control-flow structures.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_list_comprehension",
+          "relation_type": "related_to",
+          "note": "A list comprehension expresses iterative transformation/filtering compactly.",
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "prerequisites": [
+        "pfai_variable"
+      ],
+      "dependents": [
+        "pfai_list_comprehension"
+      ],
+      "internal_components": [
+        "loop variable/condition",
+        "loop body",
+        "iteration state",
+        "termination"
+      ],
+      "key_relationships": [
+        "each iteration moves toward termination or next item"
+      ],
+      "processes": [
+        "initialize/check",
+        "execute body",
+        "update/advance",
+        "repeat/exit"
+      ],
+      "inputs": [
+        "iterable/range/condition"
+      ],
+      "outputs": [
+        "accumulated state",
+        "repeated side effects"
+      ],
+      "examples": [
+        "for i in range(1,4): total += i"
+      ],
+      "common_misconceptions": [
+        "Loop body executes only once.",
+        "range(1,4) includes 4."
+      ],
+      "teaching_approaches": [
+        "Trace iteration table with variable values.",
+        "Show loop exit condition."
+      ],
+      "visual_relationships": [
+        {
+          "family": "step_trace",
+          "purpose": "Show variable changes per iteration.",
+          "entities": [
+            "iteration value",
+            "loop variable",
+            "accumulator"
+          ],
+          "relationship": "Each iteration updates state.",
+          "sequence_or_direction": "iteration order",
+          "accuracy_requirements": [
+            "Show iteration values in correct order.",
+            "Show final state after exit."
+          ],
+          "misleading_when": [
+            "Only showing final result without iterations."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI has for-loop trace.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Nested loops and iterators are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_function",
+      "subject_id": "programming_for_ai",
+      "name": "Function",
+      "definition": "A function is a reusable named block of code that may take parameters, execute statements, and return a value.",
+      "alternative_names": [
+        "functions",
+        "procedure",
+        "method-like function"
+      ],
+      "fundamental_principles": [
+        "Functions encapsulate reusable logic.",
+        "Parameters receive arguments.",
+        "A call transfers control to the function body.",
+        "Return sends control/value back to caller."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_recursion",
+          "relation_type": "related_to",
+          "note": "A recursive function calls itself.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_call_stack",
+          "relation_type": "uses",
+          "note": "Function calls create call-stack frames.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_variable",
+        "pfai_control_flow"
+      ],
+      "dependents": [
+        "pfai_recursion"
+      ],
+      "internal_components": [
+        "name",
+        "parameters",
+        "body",
+        "return value"
+      ],
+      "key_relationships": [
+        "caller passes arguments to parameters",
+        "function returns value to caller"
+      ],
+      "processes": [
+        "definition",
+        "call",
+        "parameter binding",
+        "execution",
+        "return"
+      ],
+      "inputs": [
+        "arguments"
+      ],
+      "outputs": [
+        "return value",
+        "side effects"
+      ],
+      "examples": [
+        "def add(a,b): return a+b"
+      ],
+      "common_misconceptions": [
+        "Defining a function executes it immediately.",
+        "Return prints output automatically."
+      ],
+      "teaching_approaches": [
+        "Separate definition from call.",
+        "Trace call stack and return value."
+      ],
+      "visual_relationships": [
+        {
+          "family": "step_trace",
+          "purpose": "Show call, parameter binding, and return.",
+          "entities": [
+            "caller",
+            "function frame",
+            "parameters",
+            "return value"
+          ],
+          "relationship": "Control moves from caller to function and back.",
+          "sequence_or_direction": "call then return",
+          "accuracy_requirements": [
+            "Show argument binding and return value.",
+            "Distinguish function definition from call."
+          ],
+          "misleading_when": [
+            "Skipping return path."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Functions and modules is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI engine has function trace.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Modules/imports and closures are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_call_stack",
+      "subject_id": "programming_for_ai",
+      "name": "Call Stack (Runtime)",
+      "definition": "In programming runtime behavior, the call stack tracks active function calls as frames containing execution context so returns resume the correct caller.",
+      "alternative_names": [
+        "function call stack",
+        "stack frames",
+        "execution stack"
+      ],
+      "fundamental_principles": [
+        "Each call pushes a frame.",
+        "A return pops the top frame.",
+        "Frames hold call context such as parameters/local state.",
+        "Nested and recursive calls use LIFO frame order."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_function",
+          "relation_type": "used_by",
+          "note": "Function calls are managed by call stack frames.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_recursion",
+          "relation_type": "used_by",
+          "note": "Recursive calls create multiple frames.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_call_stack",
+          "relation_type": "cross_subject_equivalent",
+          "note": "Same core runtime concept viewed in DS/algorithm context.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_function"
+      ],
+      "dependents": [
+        "pfai_recursion"
+      ],
+      "internal_components": [
+        "frame",
+        "function name",
+        "arguments/locals",
+        "return point"
+      ],
+      "key_relationships": [
+        "latest active call returns first"
+      ],
+      "processes": [
+        "push frame",
+        "execute",
+        "pop frame",
+        "resume caller"
+      ],
+      "inputs": [
+        "function call"
+      ],
+      "outputs": [
+        "return control/value"
+      ],
+      "examples": [
+        "factorial(3) creates frames for n=3,2,1."
+      ],
+      "common_misconceptions": [
+        "Call stack and stack data structure are identical in teaching purpose."
+      ],
+      "teaching_approaches": [
+        "Label frames with function name and argument.",
+        "Pair with call tree for recursion."
+      ],
+      "visual_relationships": [
+        {
+          "family": "call_stack_frames",
+          "purpose": "Show active call frames during nested/recursive calls.",
+          "entities": [
+            "frame",
+            "function",
+            "argument/state"
+          ],
+          "relationship": "Call pushes frame, return pops frame.",
+          "sequence_or_direction": "vertical LIFO",
+          "accuracy_requirements": [
+            "Frame labels show function and state.",
+            "Push/pop aligned with call/return."
+          ],
+          "misleading_when": [
+            "Anonymous unlabelled boxes used as generic stack values."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI recursion trace shows call stack panel.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit highlighted call stack vs stack distinction.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Interpreter internals and memory layout details are out of scope."
+      ]
+    },
+    {
+      "concept_id": "pfai_recursion",
+      "subject_id": "programming_for_ai",
+      "name": "Recursion (Python)",
+      "definition": "Recursion in Python is when a function calls itself to solve smaller subproblems until a base case is reached and results return through previous calls.",
+      "alternative_names": [
+        "recursive function",
+        "recursion"
+      ],
+      "fundamental_principles": [
+        "Base case stops calls.",
+        "Recursive case reduces problem size.",
+        "Each call has its own local context.",
+        "Returns unwind in reverse call order."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_function",
+          "relation_type": "uses",
+          "note": "Recursion is a function calling itself.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_call_stack",
+          "relation_type": "uses",
+          "note": "Recursive calls create stack frames.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "ds_recursion",
+          "relation_type": "cross_subject_equivalent",
+          "note": "Shares core recursion fundamentals with Data Structures; DS context emphasizes algorithmic decomposition and data-structure usage.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_function"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "base case",
+        "recursive case",
+        "call",
+        "return value"
+      ],
+      "key_relationships": [
+        "call depends on smaller call",
+        "base case terminates recursion"
+      ],
+      "processes": [
+        "call self",
+        "evaluate base case",
+        "return/unwind"
+      ],
+      "inputs": [
+        "function argument"
+      ],
+      "outputs": [
+        "final return value"
+      ],
+      "examples": [
+        "factorial(3) returns 6 via 3*factorial(2), 2*factorial(1), base case 1."
+      ],
+      "common_misconceptions": [
+        "A generic stack push/pop visual fully explains recursion.",
+        "No base case is needed if Python runs the function."
+      ],
+      "teaching_approaches": [
+        "Trace small input.",
+        "Show stack frames and return values.",
+        "Compare to loop equivalent."
+      ],
+      "visual_relationships": [
+        {
+          "family": "call_tree",
+          "purpose": "Show recursive calls and returns.",
+          "entities": [
+            "call",
+            "subcall",
+            "base case",
+            "return"
+          ],
+          "relationship": "Parent call waits for child call.",
+          "sequence_or_direction": "downward calls, upward returns",
+          "accuracy_requirements": [
+            "Show argument values and base case.",
+            "Return values must be correct."
+          ],
+          "misleading_when": [
+            "Generic stack-only image with no call decomposition."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "call_stack_frames",
+          "purpose": "Show active Python frames during recursion.",
+          "entities": [
+            "frame",
+            "n/value",
+            "return point"
+          ],
+          "relationship": "Push on call, pop on return.",
+          "sequence_or_direction": "LIFO",
+          "accuracy_requirements": [
+            "Label frames with function and argument."
+          ],
+          "misleading_when": [
+            "No frame labels or no return phase."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI has factorial recursion trace.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit noted PFAI has recursion trace while DS routing was insufficient.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Tail recursion and recursion depth limits are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_list",
+      "subject_id": "programming_for_ai",
+      "name": "List (Python)",
+      "definition": "A Python list is an ordered mutable collection that stores elements by position and supports indexing, iteration, and modification.",
+      "alternative_names": [
+        "lists",
+        "Python list",
+        "list data type"
+      ],
+      "fundamental_principles": [
+        "Lists preserve order.",
+        "Elements are accessed by index.",
+        "Lists are mutable.",
+        "Lists can be iterated element by element."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_list_comprehension",
+          "relation_type": "related_to",
+          "note": "A list comprehension creates a new list from an iterable; it is not the same as the list structure itself.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_loop",
+          "relation_type": "related_to",
+          "note": "Loops commonly iterate over lists.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "ds_array",
+          "relation_type": "related_to",
+          "note": "Python lists are indexable sequences; this is conceptual similarity, not identical low-level structure.",
+          "evidence_status": "inferred_relationship"
+        }
+      ],
+      "prerequisites": [
+        "pfai_data_type"
+      ],
+      "dependents": [
+        "pfai_list_comprehension"
+      ],
+      "internal_components": [
+        "elements",
+        "indices",
+        "length",
+        "mutable state"
+      ],
+      "key_relationships": [
+        "index maps to element",
+        "mutation changes list contents"
+      ],
+      "processes": [
+        "indexing",
+        "append/insert/remove",
+        "iteration"
+      ],
+      "inputs": [
+        "elements",
+        "index/value"
+      ],
+      "outputs": [
+        "element",
+        "modified list"
+      ],
+      "examples": [
+        "nums = [1,2,3]; nums[0] is 1."
+      ],
+      "common_misconceptions": [
+        "A list and a list comprehension are the same concept.",
+        "A generic list diagram explains how a list comprehension transforms and filters data.",
+        "The word list alone means a list-comprehension visual should be a generic list layout."
+      ],
+      "teaching_approaches": [
+        "Show index positions and values.",
+        "Demonstrate mutation operations.",
+        "Separate list structure from list construction expressions."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show ordered elements and indices.",
+          "entities": [
+            "index",
+            "element",
+            "list"
+          ],
+          "relationship": "Position maps to element.",
+          "sequence_or_direction": "left-to-right index order",
+          "accuracy_requirements": [
+            "Indices and values must align."
+          ],
+          "misleading_when": [
+            "Used alone to explain list comprehension filtering/transformation logic; a generic list layout does not show iteration, condition checks, or output expression mapping.",
+            "Do not treat the presence of the word list as sufficient evidence that a generic list diagram explains list comprehensions."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Show append/remove/index operations on a list.",
+          "entities": [
+            "list state",
+            "operation",
+            "result"
+          ],
+          "relationship": "Operation changes list state.",
+          "sequence_or_direction": "operation order",
+          "accuracy_requirements": [
+            "Show before/after state."
+          ],
+          "misleading_when": [
+            "No state change shown for mutation examples."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Data structures in Python is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit found list comprehensions question routed to generic lists/dicts visual.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Performance/memory internals not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_list_comprehension",
+      "subject_id": "programming_for_ai",
+      "name": "List Comprehension",
+      "definition": "A list comprehension is a Python expression that builds a new list by iterating over an iterable, optionally filtering items, and producing an output expression for each selected item.",
+      "alternative_names": [
+        "list comprehensions",
+        "comprehension",
+        "Python list comprehension"
+      ],
+      "fundamental_principles": [
+        "Iterates over a source iterable.",
+        "Applies an output expression per item.",
+        "May include a filter condition.",
+        "Produces a new list result."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_list",
+          "relation_type": "uses",
+          "note": "The result of a list comprehension is a list.",
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "target_id": "pfai_loop",
+          "relation_type": "related_to",
+          "note": "A list comprehension is equivalent in effect to a loop-based accumulation pattern.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_conditional",
+          "relation_type": "related_to",
+          "note": "A comprehension may include an if filter condition.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_list",
+        "pfai_loop"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "source iterable",
+        "loop variable",
+        "output expression",
+        "optional filter condition",
+        "result list"
+      ],
+      "key_relationships": [
+        "each source item may produce output item",
+        "filter decides inclusion",
+        "expression transforms selected item"
+      ],
+      "processes": [
+        "iterate source",
+        "test filter",
+        "compute output expression",
+        "append to result list"
+      ],
+      "inputs": [
+        "source iterable",
+        "expression",
+        "optional condition"
+      ],
+      "outputs": [
+        "new transformed/filtered list"
+      ],
+      "examples": [
+        "[x*x for x in [1,2,3,4] if x % 2 == 0] produces [4,16]."
+      ],
+      "common_misconceptions": [
+        "A list comprehension is the same thing as a list.",
+        "A generic list layout explains list-comprehension behavior.",
+        "List comprehensions cannot include conditions."
+      ],
+      "teaching_approaches": [
+        "Show equivalent for-loop form.",
+        "Trace each source item through filter and expression.",
+        "Compare input and output lists."
+      ],
+      "visual_relationships": [
+        {
+          "family": "input_output_transform",
+          "purpose": "Show source iterable transforming into result list.",
+          "entities": [
+            "source iterable",
+            "filter",
+            "expression",
+            "result list"
+          ],
+          "relationship": "Selected items are transformed into output elements.",
+          "sequence_or_direction": "left-to-right from source to result",
+          "accuracy_requirements": [
+            "Show which items pass/fail filter.",
+            "Show transformed output values.",
+            "Preserve ordering."
+          ],
+          "misleading_when": [
+            "A generic static list box with no transformation/filter steps.",
+            "A dict/list structure visual that omits iteration and condition logic."
+          ],
+          "evidence_status": "confirmed_project_content"
+        },
+        {
+          "family": "step_trace",
+          "purpose": "Step through each item, condition decision, and output append.",
+          "entities": [
+            "current item",
+            "condition result",
+            "output expression",
+            "result list state"
+          ],
+          "relationship": "Each iteration may append transformed value.",
+          "sequence_or_direction": "iteration order",
+          "accuracy_requirements": [
+            "Include true/false filter decisions and resulting list growth."
+          ],
+          "misleading_when": [
+            "Only final list shown without per-item decisions."
+          ],
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "family": "before_after_comparison",
+          "purpose": "Compare equivalent for-loop and comprehension.",
+          "entities": [
+            "for loop",
+            "list comprehension",
+            "same result"
+          ],
+          "relationship": "Different syntax, equivalent result pattern.",
+          "sequence_or_direction": "side-by-side",
+          "accuracy_requirements": [
+            "Both forms must produce same result."
+          ],
+          "misleading_when": [
+            "Claiming they are always identical in readability/performance for all cases."
+          ],
+          "evidence_status": "inferred_relationship"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "Python fundamentals/data structures in Python context supports list comprehensions.",
+          "status": "supported_by_multiple_sources"
+        },
+        {
+          "source": "docs/PHASE_7_STAGE_2A_AUDIT_REPORT.md",
+          "kind": "audit",
+          "note": "Audit found list-comprehension query mapped to generic lists/dicts visual.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Nested comprehensions and generator expressions are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_numpy_array",
+      "subject_id": "programming_for_ai",
+      "name": "NumPy Array",
+      "definition": "A NumPy array is a multidimensional, typed array object used for efficient numerical computation in Python.",
+      "alternative_names": [
+        "ndarray",
+        "numpy arrays",
+        "NumPy ndarray"
+      ],
+      "fundamental_principles": [
+        "Stores elements in a typed multidimensional structure.",
+        "Supports vectorized operations.",
+        "Enables efficient numerical computation."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_dataframe",
+          "relation_type": "related_to",
+          "note": "NumPy arrays underpin many pandas operations.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_data_type",
+          "relation_type": "uses",
+          "note": "Arrays have dtypes.",
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "prerequisites": [
+        "pfai_data_type"
+      ],
+      "dependents": [
+        "pfai_dataframe"
+      ],
+      "internal_components": [
+        "shape",
+        "dtype",
+        "elements",
+        "axes/dimensions"
+      ],
+      "key_relationships": [
+        "shape defines dimensions",
+        "vectorized operation applies across elements"
+      ],
+      "processes": [
+        "creation",
+        "indexing/slicing",
+        "vectorized arithmetic",
+        "aggregation"
+      ],
+      "inputs": [
+        "data values",
+        "shape/dtype"
+      ],
+      "outputs": [
+        "array object",
+        "computed array/scalar"
+      ],
+      "examples": [
+        "np.array([1,2,3]) * 2 gives [2,4,6]."
+      ],
+      "common_misconceptions": [
+        "NumPy arrays are identical to Python lists in behavior and performance."
+      ],
+      "teaching_approaches": [
+        "Compare list loop vs vectorized operation.",
+        "Visualize shape and element-wise operations."
+      ],
+      "visual_relationships": [
+        {
+          "family": "data_structure_layout",
+          "purpose": "Show array shape and element positions.",
+          "entities": [
+            "axis",
+            "index",
+            "element"
+          ],
+          "relationship": "Position/axis identifies element.",
+          "sequence_or_direction": "grid/linear by axis",
+          "accuracy_requirements": [
+            "Shape and indices must match example."
+          ],
+          "misleading_when": [
+            "Using as generic Python list with no dtype/shape context where those matter."
+          ],
+          "evidence_status": "supported_by_multiple_sources"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "NumPy and pandas basics is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "supported_by_multiple_sources",
+      "coverage_limitations": [
+        "Broadcasting internals and advanced indexing are not fully mapped."
+      ]
+    },
+    {
+      "concept_id": "pfai_dataframe",
+      "subject_id": "programming_for_ai",
+      "name": "DataFrame (pandas)",
+      "definition": "A pandas DataFrame is a two-dimensional labeled data structure with columns of potentially different types, used for data analysis and transformation.",
+      "alternative_names": [
+        "pandas dataframe",
+        "data frame",
+        "table dataframe"
+      ],
+      "fundamental_principles": [
+        "Data is organized in rows and columns.",
+        "Columns have labels and types.",
+        "Operations can filter, transform, aggregate, and join data."
+      ],
+      "parent_concept": "",
+      "sub_concepts": [],
+      "related_concepts": [
+        {
+          "target_id": "pfai_numpy_array",
+          "relation_type": "uses",
+          "note": "pandas uses NumPy-backed structures in many cases.",
+          "evidence_status": "supported_by_multiple_sources"
+        },
+        {
+          "target_id": "pfai_variable",
+          "relation_type": "related_to",
+          "note": "DataFrames are stored/referenced by variables.",
+          "evidence_status": "inferred_relationship"
+        }
+      ],
+      "prerequisites": [
+        "pfai_data_type"
+      ],
+      "dependents": [],
+      "internal_components": [
+        "rows",
+        "columns",
+        "index",
+        "cell values",
+        "dtypes"
+      ],
+      "key_relationships": [
+        "column label maps to series/values",
+        "row index maps to record"
+      ],
+      "processes": [
+        "selection/filtering",
+        "grouping/aggregation",
+        "cleaning",
+        "merge/join"
+      ],
+      "inputs": [
+        "tabular data",
+        "column names/conditions"
+      ],
+      "outputs": [
+        "filtered/transformed DataFrame",
+        "aggregated result"
+      ],
+      "examples": [
+        "Filter rows where score > 70 in a pandas DataFrame."
+      ],
+      "common_misconceptions": [
+        "A DataFrame is just a Python list of numbers."
+      ],
+      "teaching_approaches": [
+        "Show table before and after filter/transform.",
+        "Trace column-based operations."
+      ],
+      "visual_relationships": [
+        {
+          "family": "table",
+          "purpose": "Show rows/columns and transformation results.",
+          "entities": [
+            "row",
+            "column",
+            "cell",
+            "filter condition"
+          ],
+          "relationship": "Operation selects/transforms rows/columns.",
+          "sequence_or_direction": "before-to-after tabular states",
+          "accuracy_requirements": [
+            "Column names and selected rows must match condition."
+          ],
+          "misleading_when": [
+            "No indication of which rows/columns were affected."
+          ],
+          "evidence_status": "confirmed_project_content"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "config/subjects.json default_topics",
+          "kind": "project_config",
+          "note": "NumPy and pandas basics is a PFAI default topic.",
+          "status": "confirmed_project_content"
+        },
+        {
+          "source": "src/studymate/visualization/engines/programming_ai.py",
+          "kind": "existing_engine",
+          "note": "PFAI engine includes dataframe filtering visual.",
+          "status": "confirmed_project_content"
+        }
+      ],
+      "confidence": "confirmed_project_content",
+      "coverage_limitations": [
+        "Joins, groupby internals, and performance are not fully mapped."
+      ]
+    }
+  ]
+}

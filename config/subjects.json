@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "description": "Canonical subject configuration for StudyMate AI. Exactly six subjects. Do not add, remove, rename, or reorder without explicit owner approval.",
+  "subjects": [
+    {
+      "id": "programming_for_ai",
+      "name": "Programming for AI",
+      "short_name": "PFAI",
+      "order": 1,
+      "description": "Python programming foundations, data handling, and the core coding skills used to build AI systems.",
+      "default_topics": [
+        "Python fundamentals",
+        "Data structures in Python",
+        "Functions and modules",
+        "NumPy and pandas basics",
+        "Introduction to machine learning workflows"
+      ]
+    },
+    {
+      "id": "software_engineering",
+      "name": "Software Engineering",
+      "short_name": "SE",
+      "order": 2,
+      "description": "Requirements, design, development lifecycle, testing, and maintenance of software systems.",
+      "default_topics": [
+        "Software development life cycle",
+        "Requirements engineering",
+        "Design principles and patterns",
+        "Testing and quality assurance",
+        "Version control and collaboration"
+      ]
+    },
+    {
+      "id": "computer_assembly",
+      "name": "Computer Assembly",
+      "short_name": "CA",
+      "order": 3,
+      "description": "Hardware components, assembly, troubleshooting, and safe handling of computer systems.",
+      "default_topics": [
+        "Core hardware components",
+        "Motherboard and CPU installation",
+        "Memory and storage",
+        "Power and cooling",
+        "Troubleshooting and safety"
+      ]
+    },
+    {
+      "id": "professional_practices",
+      "name": "Professional Practices",
+      "short_name": "PP",
+      "order": 4,
+      "description": "Professional ethics, communication, teamwork, and workplace conduct for computing graduates.",
+      "default_topics": [
+        "Professional ethics",
+        "Communication skills",
+        "Teamwork and collaboration",
+        "Workplace conduct",
+        "Legal and social responsibilities"
+      ]
+    },
+    {
+      "id": "civics_and_economy",
+      "name": "Civics and Economy",
+      "short_name": "CE",
+      "order": 5,
+      "description": "Citizenship, governance, and economic principles relevant to society and technology.",
+      "default_topics": [
+        "Citizenship and rights",
+        "Government and governance",
+        "Basic economic principles",
+        "Markets and development",
+        "Technology and society"
+      ]
+    },
+    {
+      "id": "data_structures",
+      "name": "Data Structures",
+      "short_name": "DS",
+      "order": 6,
+      "description": "Fundamental data structures, algorithms, complexity, and their practical implementation.",
+      "default_topics": [
+        "Arrays and linked lists",
+        "Stacks and queues",
+        "Trees and graphs",
+        "Hashing",
+        "Sorting, searching, and complexity"
+      ]
+    }
+  ]
+}
