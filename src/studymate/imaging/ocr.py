@@ -10,6 +10,14 @@ from __future__ import annotations
 
 import io
 import shutil
+from pathlib import Path
+
+# Tesseract installers on Windows do not always update the PATH of an
+# already-running process, so common install locations are checked too.
+_COMMON_TESSERACT_PATHS = (
+    r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+    r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+)
 
 
 class OcrUnavailableError(Exception):
@@ -30,9 +38,20 @@ class OcrError(Exception):
     )
 
 
+def find_tesseract() -> str | None:
+    """Locate the Tesseract engine: PATH first, then common Windows installs."""
+    found = shutil.which("tesseract")
+    if found:
+        return found
+    for candidate in _COMMON_TESSERACT_PATHS:
+        if Path(candidate).is_file():
+            return candidate
+    return None
+
+
 def ocr_available() -> bool:
     """Return True when both the Tesseract binary and pytesseract are usable."""
-    if shutil.which("tesseract") is None:
+    if find_tesseract() is None:
         return False
     try:
         import pytesseract  # noqa: F401
@@ -95,6 +114,11 @@ def extract_text(image_bytes: bytes) -> str:
         raise OcrUnavailableError()
 
     import pytesseract
+
+    engine = find_tesseract()
+    inner = getattr(pytesseract, "pytesseract", None)
+    if engine and inner is not None:
+        inner.tesseract_cmd = engine
 
     image = load_image(image_bytes)
     try:

@@ -31,32 +31,32 @@ def _image_bytes(fmt: str) -> bytes:
 
 
 def test_available_false_without_tesseract_binary(monkeypatch):
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: None)
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: None)
     assert ocr_available() is False
 
 
 def test_available_false_without_pytesseract(monkeypatch):
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: "tesseract")
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: "tesseract")
     monkeypatch.setitem(sys.modules, "pytesseract", None)
     assert ocr_available() is False
 
 
 def test_extract_raises_unavailable(monkeypatch):
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: None)
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: None)
     with pytest.raises(OcrUnavailableError):
         extract_text(_png_bytes())
 
 
 def test_extract_success_cleans_lines(monkeypatch):
     fake = SimpleNamespace(image_to_string=lambda _image: "  Hello\n\nWorld  \n")
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: "tesseract")
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: "tesseract")
     monkeypatch.setitem(sys.modules, "pytesseract", fake)
     assert extract_text(_png_bytes()) == "Hello\nWorld"
 
 
 def test_extract_empty_result(monkeypatch):
     fake = SimpleNamespace(image_to_string=lambda _image: "   \n")
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: "tesseract")
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: "tesseract")
     monkeypatch.setitem(sys.modules, "pytesseract", fake)
     with pytest.raises(OcrError):
         extract_text(_png_bytes())
@@ -64,7 +64,7 @@ def test_extract_empty_result(monkeypatch):
 
 def test_extract_invalid_image(monkeypatch):
     fake = SimpleNamespace(image_to_string=lambda _image: "text")
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: "tesseract")
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: "tesseract")
     monkeypatch.setitem(sys.modules, "pytesseract", fake)
     with pytest.raises(OcrError):
         extract_text(b"not an image")
@@ -101,7 +101,7 @@ class FakeUpload:
 
 def _ocr_ready(monkeypatch, text: str = "Extracted notes") -> None:
     fake = SimpleNamespace(image_to_string=lambda _image: text)
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: "tesseract")
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: "tesseract")
     monkeypatch.setitem(sys.modules, "pytesseract", fake)
 
 
@@ -127,7 +127,7 @@ def test_consume_without_image_is_noop():
 def test_consume_without_ocr_reports_notice(monkeypatch):
     from studymate.ui.image_input import IMAGE_GENERATION_KEY, consume_attached_image
 
-    monkeypatch.setattr("studymate.imaging.ocr.shutil.which", lambda _name: None)
+    monkeypatch.setattr("studymate.imaging.ocr.find_tesseract", lambda: None)
     state = {"sm_image_upload_0": FakeUpload(_png_bytes())}
     topic, notice = consume_attached_image(state, "hello")
     assert topic == "hello"
