@@ -61,6 +61,9 @@ class AISettings:
     notes_max_completion_tokens: int = 2500
     notes_synthesis_max_completion_tokens: int = 2000
     notes_inter_request_delay_seconds: float = 0.0
+    # Voice input: Groq Whisper runs on the same free-tier key as chat.
+    whisper_model: str = "whisper-large-v3-turbo"
+    voice_max_audio_bytes: int = 24 * 1024 * 1024
 
     @property
     def has_groq_key(self) -> bool:
@@ -89,6 +92,10 @@ def load_ai_settings() -> AISettings:
         ),
         notes_inter_request_delay_seconds=float(
             get_setting("STUDYMATE_NOTES_INTER_REQUEST_DELAY_SECONDS", "30")
+        ),
+        whisper_model=get_setting("GROQ_WHISPER_MODEL", "whisper-large-v3-turbo"),
+        voice_max_audio_bytes=int(
+            get_setting("STUDYMATE_VOICE_MAX_AUDIO_BYTES", str(24 * 1024 * 1024))
         ),
     )
 

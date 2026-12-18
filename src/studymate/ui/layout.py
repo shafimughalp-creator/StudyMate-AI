@@ -41,9 +41,12 @@ from studymate.ui.components import (
 )
 from studymate.ui.analysis_section import render_topic_analysis
 from studymate.ui.chat_visual import render_chat_visual
+from studymate.ui.image_input import IMAGE_NOTICE_KEY, consume_attached_image, render_image_input
 from studymate.ui.notes_section import render_notes
 from studymate.ui.research_section import render_research
+from studymate.ui.tts import render_read_aloud
 from studymate.ui.visual_section import render_visual_learning
+from studymate.ui.voice_input import render_voice_input
 from studymate.visualization.conversation import plan_conversation_visual
 
 
@@ -84,6 +87,12 @@ def render_page(subjects: tuple[Subject, ...]) -> None:
 
     def _on_ask() -> None:
         """Validate and queue the question before widget keys are instantiated."""
+        # An attached image is folded into the question first (one-shot).
+        topic, image_notice = consume_attached_image(
+            st.session_state, st.session_state.get(TOPIC_KEY, "")
+        )
+        st.session_state[TOPIC_KEY] = topic
+        st.session_state[IMAGE_NOTICE_KEY] = image_notice
         result = submit_question(
             st.session_state,
             subjects,
@@ -211,6 +220,14 @@ def render_page(subjects: tuple[Subject, ...]) -> None:
                 '<div class="chat-empty">No conversation yet. Ask a question below to start.</div>'
             )
 
+        # Read-aloud control for the latest answer (browser speech synthesis).
+        render_read_aloud()
+
+        # Optional multimodal inputs. Both must render before the question box
+        # so a fresh transcription/extraction can update its session value.
+        render_voice_input(settings, on_transcribed=_on_ask)
+        render_image_input()
+
         st.text_area(
             "Your question",
             key=TOPIC_KEY,
@@ -290,6 +307,12 @@ def render_page(subjects: tuple[Subject, ...]) -> None:
                         "Something went wrong while contacting the AI provider. Please try again.",
                     )
                     st.rerun()
+
+        # Non-blocking notice when an attached image could not be used. Shown
+        # after the AI call so a rerun does not wipe it before it is read.
+        image_notice = st.session_state.pop(IMAGE_NOTICE_KEY, None)
+        if image_notice:
+            st.info(image_notice)
 
         # Phase 3: explicit topic analysis workflow (separate from the chat).
         render_topic_analysis(

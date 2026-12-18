@@ -113,7 +113,39 @@ of them is active in the current implementation.
 - One key; rotate immediately if exposed.
 - Tests must never use the real key.
 
-## 9. Sources
+## 9. Voice and Image Input (owner-approved, 2026-12-18)
+
+The project owner explicitly asked for ChatGPT-style voice and image input in
+the study workspace. Both additions stay at PKR 0.
+
+### 9.1 Voice questions
+
+- Recorder: Streamlit's built-in `st.audio_input` widget (browser microphone).
+- Transcription: Groq Whisper, `whisper-large-v3-turbo` by default
+  (`GROQ_WHISPER_MODEL`), on the same free-tier key as chat.
+- Endpoint: `POST https://api.groq.com/openai/v1/audio/transcriptions`.
+- The transcript is appended to the editable question box; the student still
+  presses "Ask StudyMate AI", so existing validation and request caps apply.
+- Audio is sent once for transcription and is never stored by the app.
+- Uploads are capped locally (`STUDYMATE_VOICE_MAX_AUDIO_BYTES`, default 24 MB)
+  below Groq's 25 MB free-tier limit.
+- Read-aloud replies use the browser's built-in speech synthesis: no TTS
+  service, no dependency, no cost, and the text never leaves the browser.
+
+### 9.2 Images
+
+- The configured chat model `openai/gpt-oss-20b` is text-only and does not
+  accept image input, so images are converted to text **locally** with
+  Tesseract OCR (`pytesseract` wrapper; engine binary via `packages.txt` on
+  Streamlit Cloud or a local install).
+- No image leaves the machine. Uploading only previews the image; when the
+  student sends their next question (by voice or typing) the text is
+  extracted and merged into it, and the attachment is cleared (one-shot).
+- When the OCR stack is not installed, the upload stays silent and a single
+  notice explains the situation after the question is sent. The rest of the
+  app keeps working normally.
+
+## 10. Sources
 
 - Groq rate limits: https://console.groq.com/docs/rate-limits
 - Groq structured outputs: https://console.groq.com/docs/structured-outputs

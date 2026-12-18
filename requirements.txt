@@ -21,6 +21,11 @@ matplotlib==3.11.2
 # --- Diagrams (Python wrapper; system Graphviz binary is installed separately) ---
 graphviz==0.21
 
+# --- Optional image-to-text for uploaded study images ---
+# Works when the free Tesseract OCR engine is installed (see packages.txt for
+# Streamlit Cloud). Without the engine the app explains how to enable it.
+pytesseract==0.3.13
+
 # --- Testing ---
 pytest==9.2.0
 

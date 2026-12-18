@@ -53,6 +53,12 @@ Rules:
 - Do not implement Phase 4 or later functionality (research/citations, full
   notes generation, diagrams, exports, auth, database, deployment, voice)
   prematurely.
+- Owner-approved exception (2026-12-18): the project owner explicitly requested
+  voice question input (Groq Whisper, free tier) and image-to-text upload
+  (local Tesseract OCR). Both are now implemented in the workspace UI and
+  documented in `docs/05_AI_PROVIDER_STRATEGY.md` section 9. Do not expand them
+  further (for example text-to-speech or provider-side vision) without a new
+  owner instruction.
 - Do not skip phases. Do not claim a phase is complete unless its acceptance
   checks actually pass.
 - Never fabricate test results, command output, screenshots, or benchmark numbers.
